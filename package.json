@@ -1,0 +1,14 @@
+{
+  "name": "papereader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preserve-layout academic PDF reader with TextLayer selection, citation routing, AI reading aids and local-folder sync.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

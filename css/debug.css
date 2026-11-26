@@ -1,0 +1,28 @@
+/*
+   7.5 调试视图 / 引用调试 / 块修正 / 服务提示
+   ============================================================ */
+.dbg-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dbg-legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:11px}
+.dbg-legend span{display:inline-flex;align-items:center;gap:4px}
+.dbg-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+#dbgPages{display:flex;flex-wrap:wrap;gap:14px}
+.dbg-page{position:relative;border:1px solid var(--border-strong);border-radius:6px;background:#fff;cursor:crosshair}
+.dbg-block{position:absolute;border:1px solid;border-radius:2px;font-size:7px;overflow:hidden;color:#fff;padding:0 2px;cursor:pointer;opacity:.8}
+.dbg-block.low{border-style:dashed}
+.dbg-detail{margin-top:12px;background:var(--surface2);border-radius:9px;padding:11px;font-size:12px;line-height:1.8;font-family:var(--mono)}
+.cd-scroll{max-height:46vh;overflow:auto;border:1px solid var(--border);border-radius:9px}
+.cd-table{width:100%;border-collapse:collapse;font-size:12px}
+.cd-table th,.cd-table td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.cd-table th{background:var(--surface2);position:sticky;top:0;font-size:11px;color:var(--ink-soft)}
+.cd-table input{width:90px;padding:3px 6px;font-size:12px}
+.cd-src{font-size:10px;border-radius:99px;padding:1px 7px;border:1px solid}
+.cd-src.native_link{color:var(--green);border-color:var(--green)}
+.cd-src.grobid{color:var(--blue);border-color:var(--blue)}
+.cd-src.fallback_regex{color:var(--amber);border-color:var(--amber)}
+.cd-status{font-size:11px}
+.cd-status.unmatched{color:var(--red)}
+.cd-status.ok{color:var(--green)}
+.bf-text{background:var(--surface2);border-radius:8px;padding:10px;font-size:13px;line-height:1.7;margin-bottom:10px;max-height:160px;overflow:auto;font-family:var(--serif)}
+.service-note{font-size:11px;color:var(--ink-soft);background:var(--dom-soft);border:1px solid var(--dom);border-radius:8px;padding:8px 10px;line-height:1.7;margin:8px 0}
+
+/* ============================================================

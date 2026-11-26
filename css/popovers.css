@@ -1,0 +1,14 @@
+/*
+   7. 选中统一操作框
+   ============================================================ */
+#selPopover{position:fixed;z-index:96;display:none;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:8px;width:250px;animation:popIn .12s}
+.sp-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.sp-row .btn{flex:1;justify-content:center;padding:5px 4px;font-size:12px}
+.sp-colors{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.sp-color{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sp-color[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.12)}
+.sp-area{display:none;border-top:1px solid var(--border);padding-top:7px;margin-top:4px}
+.sp-area.open{display:block}
+.sp-area textarea,.sp-area input{margin-bottom:6px}
+
+/* ============================================================

@@ -1,0 +1,52 @@
+/*
+   4. 左侧：文献库 / 目录 / 词库
+   ============================================================ */
+.lib-toolbar{display:flex;gap:6px;margin-bottom:10px}
+.lib-toolbar .btn{flex:1;justify-content:center}
+.lib-filters{display:flex;gap:6px;margin-bottom:10px}
+.lib-filters input{flex:2}
+.lib-filters select{flex:1}
+#folderTree{list-style:none;margin:0;padding:0}
+#folderTree li{margin:1px 0}
+.folder-node{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--ink-soft);font-size:13px;border:1px solid transparent;transition:background .12s}
+.folder-node:hover{background:var(--surface2)}
+.folder-node.active{background:var(--dom-soft);color:var(--dom-ink);font-weight:600}
+.folder-node.drop-over{border-color:var(--dom);background:var(--dom-soft)}
+.folder-node .f-count{margin-left:auto;font-size:11px;color:var(--ink-faint)}
+.folder-children{list-style:none;margin:0;padding-left:16px}
+.new-folder-row{display:flex;gap:6px;margin-top:6px}
+.local-folder-row{display:flex;gap:6px;margin-top:6px}
+.local-folder-row .btn{flex:1;justify-content:center}
+.local-folder-status{margin-top:5px;font-size:11px;line-height:1.45;color:var(--ink-faint);overflow-wrap:anywhere}
+.folder-local-badge{font-size:9px;line-height:1;padding:2px 5px;border-radius:99px;border:1px solid var(--border);background:var(--surface2);color:var(--ink-faint);white-space:nowrap}
+#paperList{display:flex;flex-direction:column;gap:6px}
+.paper-item{border:1px solid var(--border);border-radius:10px;padding:9px 10px;cursor:pointer;background:var(--surface);transition:border-color .15s,box-shadow .15s;position:relative;animation:fadeUp .25s ease-out}
+.paper-item:hover{border-color:var(--dom);box-shadow:var(--shadow)}
+.paper-item.active{border-color:var(--dom);background:var(--dom-soft)}
+.paper-item.dragging{opacity:.45}
+.paper-title{font-size:13px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.paper-meta{font-size:11px;color:var(--ink-faint);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.status-未读{background:var(--ink-faint)} .status-在读{background:var(--amber)} .status-已读{background:var(--green)}
+.paper-menu-btn{position:absolute;top:6px;right:6px;width:24px;height:24px;font-size:14px}
+.paper-tags{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.tag-chip{font-size:10px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:1px 7px;color:var(--ink-soft)}
+.conf-chip{font-size:10px;border-radius:99px;padding:1px 7px;border:1px solid var(--green);color:var(--green)}
+.conf-chip.low{border-color:var(--amber);color:var(--amber)}
+.dropdown{position:fixed;z-index:90;background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--shadow);padding:5px;min-width:160px;animation:popIn .12s}
+.dropdown button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:7px 10px;font-size:13px;border-radius:6px;cursor:pointer}
+.dropdown button:hover{background:var(--surface2)}
+.dropdown button.danger{color:var(--red)}
+.dropdown .dd-label{font-size:11px;color:var(--ink-faint);padding:5px 10px 2px}
+#tocList{list-style:none;margin:0;padding:0}
+#tocList button{display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--ink-soft);font-size:13px;padding:7px 9px;border-radius:7px;line-height:1.5}
+#tocList button:hover{background:var(--surface2);color:var(--dom-ink)}
+#tocList button.toc-h3{padding-left:24px;font-size:12px}
+#tocList button.toc-h2{padding-left:14px}
+.vocab-item{border:1px solid var(--border);border-radius:10px;padding:9px 10px;margin-bottom:8px;background:var(--surface);animation:fadeUp .2s}
+.vocab-term{font-weight:700;font-size:13px}
+.vocab-trans{font-size:13px;color:var(--dom-ink);margin:3px 0}
+.vocab-ctx{font-size:11px;color:var(--ink-faint);line-height:1.6;border-left:2px solid var(--border-strong);padding-left:7px;margin:5px 0}
+.vocab-actions{display:flex;gap:6px;margin-top:6px}
+
+/* ============================================================
