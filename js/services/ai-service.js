@@ -24,14 +24,33 @@
       this.active = new Set();
     }
 
+    hostedSite() {
+      try {
+        return /\.(qoder\.zone|qoder\.site)$/i.test(location.hostname);
+      } catch (_) {
+        return false;
+      }
+    }
+
     config(override) {
       const s = override || {};
       const base = String(s.apiBase != null ? s.apiBase : PR.settings.apiBase || '').trim();
       const key = String(s.apiKey != null ? s.apiKey : PR.settings.apiKey || '').trim();
-      const model = String(s.model != null ? s.model : PR.settings.model || 'gpt-4o-mini').trim() || 'gpt-4o-mini';
+      const defaultModel = this.hostedSite() ? 'gpt-6.1-sol' : 'gpt-4o-mini';
+      const model = String(s.model != null ? s.model : PR.settings.model || defaultModel).trim() || defaultModel;
       const autoApi = !!base && (!!key || /localhost|127\.0\.0\.1|\[::1\]/i.test(base));
-      const enabled = (s.force === true || PR.settings.aiMode === 'api' || autoApi) && !!base;
-      return { base, key, model, enabled, autoApi };
+      const useHostedDefault = PR.HOSTED_AI_PROXY && this.hostedSite() && !base && !key
+        && (PR.settings.aiMode !== 'mock' || s.force === true);
+      const enabled = useHostedDefault
+        || ((s.force === true || PR.settings.aiMode === 'api' || autoApi) && !!base);
+      return {
+        base: useHostedDefault ? '/functions/v1/app/chat' : base,
+        key,
+        model,
+        enabled,
+        autoApi,
+        proxy: useHostedDefault
+      };
     }
 
     endpoint(base) {
@@ -43,6 +62,7 @@
       const opts = options || {};
       const cfg = this.config(opts.config);
       if (!cfg.enabled) return null;
+      const requestUrl = cfg.proxy ? cfg.base : this.endpoint(cfg.base);
       const controller = new AbortController();
       this.active.add(controller);
       const externalSignal = opts.signal;
@@ -56,14 +76,14 @@
         'Content-Type': 'application/json',
         'Accept': 'text/event-stream, application/json'
       };
-      if (cfg.key) headers.Authorization = 'Bearer ' + cfg.key;
+      if (cfg.key && !cfg.proxy) headers.Authorization = 'Bearer ' + cfg.key;
       const arm = () => {
         clearTimeout(idleTimer);
         idleTimer = setTimeout(() => controller.abort(), 30000);
       };
       arm();
       try {
-        const response = await fetch(this.endpoint(cfg.base), {
+        const response = await fetch(requestUrl, {
           method: 'POST',
           signal: controller.signal,
           headers,
@@ -119,10 +139,16 @@
         return { text: full, engine: opts.label || '自定义接口（流式）', mock: false };
       } catch (err) {
         const message = err && err.name === 'AbortError' ? '接口超时' : (err.message || '网络/CORS 错误');
-        this.lastError = { message, at: Date.now(), endpoint: this.endpoint(cfg.base) };
+        this.lastError = { message, at: Date.now(), endpoint: requestUrl };
         PR.diag && PR.diag('[ai:request-fail]', this.lastError);
         if (!opts.quiet) {
-          PR.toast && PR.toast('AI 接口失败（' + message + '），已回退 Mock；请检查 Base URL / Key / CORS', 'warn', 6000);
+          PR.toast && PR.toast(
+            cfg.proxy
+              ? '站点默认 AI 服务暂时不可用（' + message + '），已回退 Mock'
+              : 'AI 接口失败（' + message + '），已回退 Mock；请检查 Base URL / Key / CORS',
+            'warn',
+            6000
+          );
         }
         return null;
       } finally {

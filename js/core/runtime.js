@@ -13,7 +13,9 @@
   window.cancelAnimationFrame = function (id) { clearTimeout(id); };
 
   window.PR = window.PR || {};
-  PR.VERSION = '1.0.0';
+  PR.VERSION = '1.0.1';
+  // 默认 AI 代理尚未上线时保持关闭；配置并发布函数后再开启。
+  PR.HOSTED_AI_PROXY = false;
 
   class EventBus {
     constructor() { this.map = new Map(); }

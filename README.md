@@ -1,8 +1,8 @@
-# Papereader · 保留原版式的学术阅读助手（v1.0.0）
+# Papereader · 保留原版式的学术阅读助手（v1.0.1）
 
-> 版本：**1.0.0**。核心原则：**不重排论文，只叠加交互**。视觉层始终是 pdf.js 渲染的原始 PDF 页面；文字选择、引用跳转、批注高亮、图片查看全部由透明 TextLayer + 坐标 Overlay 完成。
+> 版本：**1.0.1**。核心原则：**不重排论文，只叠加交互**。视觉层始终是 pdf.js 渲染的原始 PDF 页面；文字选择、引用跳转、批注高亮、图片查看全部由透明 TextLayer + 坐标 Overlay 完成。
 >
-> 完整构建过程见 [BUILD_PROCESS.md](BUILD_PROCESS.md)。
+> 完整构建过程见 [BUILD_PROCESS.md](BUILD_PROCESS.md)；面向普通读者的项目介绍见 [PROJECT_INTRO.md](PROJECT_INTRO.md)。
 
 ## 运行
 
@@ -60,7 +60,7 @@ css/
 vendor/pdfjs/                   pdf.js 3.11.174（本地化；Apache-2.0）
 vendor/katex/                   KaTeX 0.16.11 + auto-render（本地化；MIT）
 vendor/marked/                  marked 12.0.2 + DOMPurify 3.1.6（本地化；MIT / Apache-2.0）
-vendor/dict/                    FreeDict EN–ZH 24,772 词头（CC-BY-SA 3.0）+ ECDICT mini（MIT）+ 许可证
+vendor/dict/                    ECDICT 学术子集 65k 词头（MIT）+ FreeDict 备用词库（CC-BY-SA 3.0）+ 生成脚本
 js/
   core/runtime.js               命名空间 / EventBus / 状态 / 工具 / 错误兜底
   core/storage.js               localStorage + IndexedDB + 领域存储入口
@@ -84,7 +84,7 @@ js/
   services/snapshot-service.js  视口/框选快照：Canvas 拼接、边界自动滚动、跨页长截图
   services/search-service.js    双轨检索：arXiv/Crossref/S2 + CORS 代理 + AI 推荐二次校验 + Unpaywall/OpenAlex OA + 后端 PDF 代理
   services/translation-service.js 翻译唯一数据层：整篇源文构建/图注跳过/图片占位/分段请求/单一 __document__ 缓存
-  services/dictionary-service.js 中英词典：本地精简词库 + AI 轻量词条，3 秒超时，不分析上下文
+  services/dictionary-service.js 中英词典：ECDICT 学术词库 + 词形回退 + 学术优选释义 + AI 轻量词条
   services/figure-link-service.js Figure / Figure S / Table S 正文引用 → 图注/表格/版块跳转
   services/toc-service.js       目录聚合（Outline / heading / 物理字号 / 图表型文档图注目录、手动目录）
   services/reference-link-service.js 参考文献 DOI/URL 提取 + TextLayer Range 吸附外链
@@ -175,11 +175,11 @@ Overlay（交互）
 - 不会为了划词而自动启动整篇翻译；旧版整篇译文需要重新翻译一次才会建立段落映射。
 
 **7. 中英词典 / AI 语境翻译 / 图片窗**
-- 「词典查询」：离线 FreeDict + WikDict EN–ZH 24,772 词头优先，本地学术词表与 ECDICT mini 补充；未收录时 AI 轻量 JSON 兜底；总超时约 3 秒。
+- 「词典查询」：ECDICT 离线学术子集约 65k 词头优先，使用简体中文释义、词形映射和学术优选释义；FreeDict 只在 ECDICT 文件不可用时作为备用；未收录时 AI 轻量 JSON 兜底；总超时约 3 秒。
 - 统一 DictEntry `{word, phonetic, meanings, source}`，来源明确标注「词典」。
 - 「AI 语境翻译」：用 Block 文本流取选区前后各 50 字符（不跨块），Prompt 要求结合语境解释含义；结果在可拖拽窗口，来源「AI 语境翻译」。
 - 关闭 AI 翻译悬浮窗会 abort 当前请求，避免继续消耗 token；整篇翻译切到「仅原文」则继续在后台完成。
-- 示例：`evolution` 返回音标与中文“演化”，来源 FreeDict。
+- 示例：`phylogenetic` 返回“系统发育的”，`results` 可命中词形映射，`table/figure/reference` 优先显示论文语境释义。
 - 图片快照悬浮窗默认 z-index=10015，高于侧栏（60）和顶栏（9999）；窗口宽度/高度与头尾内边距同步收紧，可跨栏移动且尽量少挡阅读区。
 - 图片窗拖动不再以屏幕为边界，可将窗口移出视口；双击标题栏回到阅读区中央，Esc 关闭后可重新打开。
 - 图片快照/框选截图支持左右 90° 旋转与角度显示；旋转后滚动容器按交换后的宽高布局，「复位」同时恢复 100% 缩放和 0°。
@@ -228,7 +228,7 @@ Overlay（交互）
 - 仅译文：与并排共用 `__document__`；无逐段译文卡片。
 - Mock 路径：无 AI 时生成明确标注的整篇 Mock 译文，同样跳过图注并保留图片占位。
 - 切到 off：PDF 恢复、翻译视图清空；Overlay root 仍 `pointer-events:none`。
-- FreeDict EN–ZH：24,772 词头，`evolution` 中文释义成功；图片窗 z=10015，高于侧栏与顶栏。
+- ECDICT 学术子集：约 65k 词头、33k 词形映射；`phylogenetic/mitochondrial/dataset/table` 等学术语境释义成功；图片窗 z=10015，高于侧栏与顶栏。
 
 ## 最新升级（AI 深度检索 / Markdown+KaTeX / RAG / 双模式翻译）
 
@@ -433,7 +433,7 @@ Overlay（交互）
 - 检索结果保存时只有通过 `%PDF-` 校验的开放获取 PDF 才会写入全文；外部 PDF 固定经本机 `server.js` 的 `/api/proxy-download` 下载，找不到合法全文时只保存元数据并弹出复制原始链接的提示，不抓取网页源码伪造全文。
 - AI 接口必须支持 OpenAI 兼容 `chat/completions` 与流式 SSE；浏览器直连第三方 AI 服务可能受 CORS 限制，可把 Base URL 指向自己的代理。未配置、超时或失败时回退 Mock，并明确标注非真实 AI 输出。
 - AI 对话式文献查找返回的任何条目都必须经 Crossref / Semantic Scholar 二次校验；未通过条目不生成链接、不可打开、不可保存。AI 仍可能编造文献，校验是使用前提。
-- 「词典查询」使用本地精简词库 + AI 轻量词条；未收录且 AI 不可用时只显示明确提示，不伪造释义。语境解释请用「AI 语境翻译」。
+- 「词典查询」使用 ECDICT 学术词库 + AI 轻量词条；未收录且 AI 不可用时只显示明确提示，不伪造释义。语境解释请用「AI 语境翻译」。
 - 快照合成读取已渲染 Canvas；跨屏长截图会自动触发页面懒渲染，单张输出限制在 12000px 以内，避免浏览器 Canvas 内存溢出。
 - 扫描版 PDF、表格内部文字、跨页阅读顺序、复杂浮动元素可能需要 Docling/MinerU；图表型文档的目录/跳转依赖图注 bbox，后端图注越完整越稳定。
 - GROBID 坐标不是最终热区；必须经 TextLayer 吸附，校准失败会显式降级。
@@ -453,7 +453,7 @@ Overlay（交互）
 - 双栏、Highlights、跨页 Glossary、Box、跨页 Figure + 后页图注、公式、期刊页眉
 - AI Mock 标注、批注/书签服务、聚焦/调试入口
 
-当前实现自检通过 **57/57**（内置示例）。翻译统一为 `off / side-by-side / translation-only` 三态：并排对照为原文/整篇译文双栏、各自独立滚动并卸载 PDF canvas；仅译文把整篇结构化文本直接交给 AI，Markdown 回答贴入主视图。两种视图共享单一 `__document__` 缓存，图注/表注不翻译，表格/图片/公式只保留版面占位；长选区优先复用整篇译文的段落缓存，未命中再调用 AI 语境翻译。整篇翻译 2 路并发、保留内部 Block 锚点、失败可重试，退出视图后可在后台完成。中英词典使用 FreeDict EN–ZH 24,772 词头 + ECDICT mini + AI 轻量兜底；图片快照层级 10015，浮于侧栏和顶栏之上。《环球科学》样本作者字段恢复为「撰文 迪特哈德·陶茨（Diethard Tautz） 翻译 樊亦非 审校 顾红雅」；外部 PDF 下载改由 `server.js` 的 `/api/proxy-download` 完成（浏览器 UA、302、`%PDF-`/403 校验），失败弹窗可复制原文链接；AI 已接入 Markdown/KaTeX 问答、全文 Block RAG、`[Block_N]` 原文定位、AI 对话式文献查找（真实 API 二次校验）、可拖拽语境翻译，以及“中英词典查询 / AI 语境翻译”双模式选词。Dorcus 样本：14 页；原生 GoTo 目标 + 参考文献 TextFlow 补全后 refMap 覆盖 1–70，`[1–6]`、`[7, 19–23]` 等复合引用可展开到全部编号；21 个数字引用与 4 个 author-year 全部由 TextLayer Range 校准。蛛形纲样本：14 页、PDF Outline 21 个节点，Outline 的 y=0 目标跳转后由 TextFlow 修正到正文标题位置，不再落在页眉。spidroins 补充材料：21 页，识别为 graphics/supplemental，标题恢复为 “The rise and diversification of spidroins in the deep-time evolution of spiders”，目录为 15 条 Figure S1–S14 + Table S2，前端误识别公式为 0。检索层实测 Crossref 成功并清洗 HTML 标题，CORS 代理 stub 验证自动降级与 API Key 剥离；HTML 假 PDF 在导入/打开/保存三处均被 `%PDF-` 校验拒绝，无 OA 全文时只保存元数据。Overlay 根仍 `pointer-events:none`；引用/图片/图表/词库热区无变化，仅参考文献 DOI/URL 的 `.ref-link-hot` 显式为 `auto`。受 in-app 浏览器后台节流影响，滚动与过渡动画不推进，但渲染时序、Range 坐标、目录/图注 bbox、文件完整性和网络请求参数均已通过脚本验证。
+当前实现自检通过 **57/57**（内置示例）。翻译统一为 `off / side-by-side / translation-only` 三态：并排对照为原文/整篇译文双栏、各自独立滚动并卸载 PDF canvas；仅译文把整篇结构化文本直接交给 AI，Markdown 回答贴入主视图。两种视图共享单一 `__document__` 缓存，图注/表注不翻译，表格/图片/公式只保留版面占位；长选区优先复用整篇译文的段落缓存，未命中再调用 AI 语境翻译。整篇翻译 2 路并发、保留内部 Block 锚点、失败可重试，退出视图后可在后台完成。中英词典使用 ECDICT 学术子集约 65k 词头 + 词形回退 + 学术优选释义 + AI 轻量兜底；图片快照层级 10015，浮于侧栏和顶栏之上。《环球科学》样本作者字段恢复为「撰文 迪特哈德·陶茨（Diethard Tautz） 翻译 樊亦非 审校 顾红雅」；外部 PDF 下载改由 `server.js` 的 `/api/proxy-download` 完成（浏览器 UA、302、`%PDF-`/403 校验），失败弹窗可复制原文链接；AI 已接入 Markdown/KaTeX 问答、全文 Block RAG、`[Block_N]` 原文定位、AI 对话式文献查找（真实 API 二次校验）、可拖拽语境翻译，以及“中英词典查询 / AI 语境翻译”双模式选词。Dorcus 样本：14 页；原生 GoTo 目标 + 参考文献 TextFlow 补全后 refMap 覆盖 1–70，`[1–6]`、`[7, 19–23]` 等复合引用可展开到全部编号；21 个数字引用与 4 个 author-year 全部由 TextLayer Range 校准。蛛形纲样本：14 页、PDF Outline 21 个节点，Outline 的 y=0 目标跳转后由 TextFlow 修正到正文标题位置，不再落在页眉。spidroins 补充材料：21 页，识别为 graphics/supplemental，标题恢复为 “The rise and diversification of spidroins in the deep-time evolution of spiders”，目录为 15 条 Figure S1–S14 + Table S2，前端误识别公式为 0。检索层实测 Crossref 成功并清洗 HTML 标题，CORS 代理 stub 验证自动降级与 API Key 剥离；HTML 假 PDF 在导入/打开/保存三处均被 `%PDF-` 校验拒绝，无 OA 全文时只保存元数据。Overlay 根仍 `pointer-events:none`；引用/图片/图表/词库热区无变化，仅参考文献 DOI/URL 的 `.ref-link-hot` 显式为 `auto`。受 in-app 浏览器后台节流影响，滚动与过渡动画不推进，但渲染时序、Range 坐标、目录/图注 bbox、文件完整性和网络请求参数均已通过脚本验证。
 
 ## 许可与素材
 

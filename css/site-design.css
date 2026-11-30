@@ -1,0 +1,65 @@
+/* ============================================================
+   Sites design variables
+   默认值映射到 Papereader 原有纸感主题；工作台只调整根变量。
+   ============================================================ */
+:root{
+  --site-bg: var(--bg);
+  --site-fg: var(--ink);
+  --site-accent: var(--dom);
+  --site-on-accent: #fff;
+  --site-surface: var(--surface);
+  --site-muted: var(--ink-faint);
+  --site-border: var(--border-strong);
+  --site-font: var(--sans);
+  --site-radius: 8px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+}
+[data-theme="dark"]{
+  --site-on-accent: #0c1512;
+}
+body{
+  background: var(--site-bg);
+  color: var(--site-fg);
+  font-family: var(--site-font);
+}
+#topbar,
+#leftSidebar,
+#rightSidebar{
+  background: var(--site-surface);
+  border-color: var(--site-border);
+}
+.btn{
+  border-radius: var(--site-radius);
+  padding: calc(6px * var(--site-space)) calc(12px * var(--site-space));
+  transition-duration: calc(180ms * var(--site-motion));
+}
+.btn-sm{
+  border-radius: calc(var(--site-radius) - 2px);
+  padding: calc(3px * var(--site-space)) calc(8px * var(--site-space));
+}
+.btn-primary{
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-on-accent);
+}
+.paper-item{
+  border-radius: calc(var(--site-radius) + 2px);
+  transition-duration: calc(180ms * var(--site-motion));
+}
+.paper-title{
+  font-size: calc(13px * var(--site-type));
+}
+.section-title{
+  color: var(--site-muted);
+}
+@media (prefers-reduced-motion: reduce){
+  .btn,
+  .paper-item,
+  .folder-node,
+  .spinner{
+    transition: none !important;
+    animation-duration: .01ms !important;
+  }
+}

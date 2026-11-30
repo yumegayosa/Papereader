@@ -112,6 +112,14 @@
     downloadProxyUrl: '/api/proxy-download'
   };
 
+  // 托管站点默认使用同源 AI 代理；本地运行仍默认 Mock，避免无 Key 时误发请求。
+  try {
+    if (PR.HOSTED_AI_PROXY && /\.(qoder\.zone|qoder\.site)$/i.test(location.hostname)) {
+      DEFAULT_SETTINGS.aiMode = 'api';
+      if (!DEFAULT_SETTINGS.model) DEFAULT_SETTINGS.model = 'gpt-6.1-sol';
+    }
+  } catch (_) {}
+
   PR.LS = LS;
   PR.IDB = IDB;
   PR.DEFAULT_SETTINGS = DEFAULT_SETTINGS;

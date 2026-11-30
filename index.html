@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="application-version" content="1.0.0">
-<title>Papereader v1.0.0 · 原版式学术阅读助手</title>
+<meta name="application-version" content="1.0.1">
+<title>Papereader v1.0.1 · 原版式学术阅读助手</title>
 <meta name="description" content="保留论文原版式的学术阅读辅助原型：pdf.js 渲染 + TextLayer 选择 + 坐标叠加引用/批注/图片，不重排正文。">
-<link rel="stylesheet" href="css/base.css?v=1.0.0">
-<link rel="stylesheet" href="css/layout.css?v=1.0.0">
-<link rel="stylesheet" href="css/library.css?v=1.0.0">
-<link rel="stylesheet" href="css/reader.css?v=1.0.0">
-<link rel="stylesheet" href="css/panels.css?v=1.0.0">
-<link rel="stylesheet" href="css/popovers.css?v=1.0.0">
-<link rel="stylesheet" href="css/debug.css?v=1.0.0">
-<link rel="stylesheet" href="css/modals.css?v=1.0.0">
-<link rel="stylesheet" href="css/extra.css?v=1.0.0">
+<link rel="stylesheet" href="css/base.css?v=1.0.1">
+<link rel="stylesheet" href="css/layout.css?v=1.0.1">
+<link rel="stylesheet" href="css/library.css?v=1.0.1">
+<link rel="stylesheet" href="css/reader.css?v=1.0.1">
+<link rel="stylesheet" href="css/panels.css?v=1.0.1">
+<link rel="stylesheet" href="css/popovers.css?v=1.0.1">
+<link rel="stylesheet" href="css/debug.css?v=1.0.1">
+<link rel="stylesheet" href="css/modals.css?v=1.0.1">
+<link rel="stylesheet" href="css/extra.css?v=1.0.1">
+<link rel="stylesheet" href="css/site-design.css?v=1.0.1">
 <!-- pdf.js 本地化（3.11.174）。worker 由 PDFViewer 在运行时设置；file:// 场景回退 CDN worker。 -->
-<link rel="stylesheet" href="vendor/katex/katex.min.css?v=1.0.0">
-<script src="vendor/katex/katex.min.js?v=1.0.0"></script>
-<script src="vendor/katex/contrib/auto-render.min.js?v=1.0.0"></script>
-<script src="vendor/marked/marked.min.js?v=1.0.0"></script>
-<script src="vendor/marked/purify.min.js?v=1.0.0"></script>
-<script src="vendor/pdfjs/pdf.min.js?v=1.0.0"></script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=1.0.1">
+<script src="vendor/katex/katex.min.js?v=1.0.1"></script>
+<script src="vendor/katex/contrib/auto-render.min.js?v=1.0.1"></script>
+<script src="vendor/marked/marked.min.js?v=1.0.1"></script>
+<script src="vendor/marked/purify.min.js?v=1.0.1"></script>
+<script src="vendor/pdfjs/pdf.min.js?v=1.0.1"></script>
 </head>
 <body>
 <a class="skip-link" href="#readerWrap">跳到阅读区</a>
@@ -510,7 +511,7 @@
 
   <div class="modal" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <h2 id="settingsTitle">设置 <button class="icon-btn modal-close" data-close aria-label="关闭">✕</button></h2>
-    <div class="modal-sub">Papereader v1.0.0 · AI 服务、解析服务、数据管理。API Key 仅保存在本机。</div>
+    <div class="modal-sub">Papereader v1.0.1 · AI 服务、解析服务、数据管理。API Key 仅保存在本机。</div>
     <div class="settings-section">
       <h3>AI 服务（翻译 / 问答 / 检索）</h3>
       <div class="settings-grid">
@@ -625,61 +626,61 @@
 <div id="toasts" aria-live="polite"></div>
 
 <!-- core -->
-<script src="js/core/runtime.js?v=1.0.0"></script>
-<script src="js/core/storage.js?v=1.0.0"></script>
-<script src="js/core/pdf-text.js?v=1.0.0"></script>
-<script src="js/core/types.js?v=1.0.0"></script>
-<script src="js/core/pdf-validate.js?v=1.0.0"></script>
-<script src="js/core/coord.js?v=1.0.0"></script>
-<script src="js/core/document-model.js?v=1.0.0"></script>
+<script src="js/core/runtime.js?v=1.0.1"></script>
+<script src="js/core/storage.js?v=1.0.1"></script>
+<script src="js/core/pdf-text.js?v=1.0.1"></script>
+<script src="js/core/types.js?v=1.0.1"></script>
+<script src="js/core/pdf-validate.js?v=1.0.1"></script>
+<script src="js/core/coord.js?v=1.0.1"></script>
+<script src="js/core/document-model.js?v=1.0.1"></script>
 <!-- sample -->
-<script src="js/sample/sample-layout.js?v=1.0.0"></script>
-<script src="js/sample/sample-pdf.js?v=1.0.0"></script>
+<script src="js/sample/sample-layout.js?v=1.0.1"></script>
+<script src="js/sample/sample-pdf.js?v=1.0.1"></script>
 <!-- services -->
-<script src="js/services/text-flow.js?v=1.0.0"></script>
-<script src="js/services/text-snap.js?v=1.0.0"></script>
-<script src="js/services/metadata-service.js?v=1.0.0"></script>
-<script src="js/services/ai-service.js?v=1.0.0"></script>
-<script src="js/services/translation-service.js?v=1.0.0"></script>
-<script src="js/services/pdf-viewer.js?v=1.0.0"></script>
-<script src="js/services/selection-service.js?v=1.0.0"></script>
-<script src="js/services/overlay-manager.js?v=1.0.0"></script>
-<script src="js/services/citation-service.js?v=1.0.0"></script>
-<script src="js/services/parse-service.js?v=1.0.0"></script>
-<script src="js/services/image-service.js?v=1.0.0"></script>
-<script src="js/services/snapshot-service.js?v=1.0.0"></script>
-<script src="js/services/figure-link-service.js?v=1.0.0"></script>
-<script src="js/services/reference-link-service.js?v=1.0.0"></script>
-<script src="js/services/formula-layer.js?v=1.0.0"></script>
-<script src="js/services/toc-service.js?v=1.0.0"></script>
-<script src="js/services/library-service.js?v=1.0.0"></script>
-<script src="js/services/folder-sync-service.js?v=1.0.0"></script>
-<script src="js/services/search-service.js?v=1.0.0"></script>
-<script src="js/services/dictionary-service.js?v=1.0.0"></script>
+<script src="js/services/text-flow.js?v=1.0.1"></script>
+<script src="js/services/text-snap.js?v=1.0.1"></script>
+<script src="js/services/metadata-service.js?v=1.0.1"></script>
+<script src="js/services/ai-service.js?v=1.0.1"></script>
+<script src="js/services/translation-service.js?v=1.0.1"></script>
+<script src="js/services/pdf-viewer.js?v=1.0.1"></script>
+<script src="js/services/selection-service.js?v=1.0.1"></script>
+<script src="js/services/overlay-manager.js?v=1.0.1"></script>
+<script src="js/services/citation-service.js?v=1.0.1"></script>
+<script src="js/services/parse-service.js?v=1.0.1"></script>
+<script src="js/services/image-service.js?v=1.0.1"></script>
+<script src="js/services/snapshot-service.js?v=1.0.1"></script>
+<script src="js/services/figure-link-service.js?v=1.0.1"></script>
+<script src="js/services/reference-link-service.js?v=1.0.1"></script>
+<script src="js/services/formula-layer.js?v=1.0.1"></script>
+<script src="js/services/toc-service.js?v=1.0.1"></script>
+<script src="js/services/library-service.js?v=1.0.1"></script>
+<script src="js/services/folder-sync-service.js?v=1.0.1"></script>
+<script src="js/services/search-service.js?v=1.0.1"></script>
+<script src="js/services/dictionary-service.js?v=1.0.1"></script>
 <!-- ui -->
-<script src="js/ui/toast.js?v=1.0.0"></script>
-<script src="js/ui/sidebar.js?v=1.0.0"></script>
-<script src="js/ui/dialogs.js?v=1.0.0"></script>
-<script src="js/ui/library-panel.js?v=1.0.0"></script>
-<script src="js/ui/search-panel.js?v=1.0.0"></script>
-<script src="js/ui/vocab-panel.js?v=1.0.0"></script>
-<script src="js/ui/info-panel.js?v=1.0.0"></script>
-<script src="js/ui/notes-panel.js?v=1.0.0"></script>
-<script src="js/ui/qa-panel.js?v=1.0.0"></script>
-<script src="js/ui/questions-panel.js?v=1.0.0"></script>
-<script src="js/ui/selection-popover.js?v=1.0.0"></script>
-<script src="js/ui/citation-popover.js?v=1.0.0"></script>
-<script src="js/ui/draggable-widget.js?v=1.0.0"></script>
-<script src="js/ui/ai-translation-widget.js?v=1.0.0"></script>
-<script src="js/ui/image-lightbox.js?v=1.0.0"></script>
-<script src="js/ui/accordion.js?v=1.0.0"></script>
-<script src="js/ui/splitters.js?v=1.0.0"></script>
-<script src="js/ui/toc-panel.js?v=1.0.0"></script>
-<script src="js/ui/translation-view.js?v=1.0.0"></script>
-<script src="js/ui/debug-view.js?v=1.0.0"></script>
-<script src="js/ui/toolbar.js?v=1.0.0"></script>
+<script src="js/ui/toast.js?v=1.0.1"></script>
+<script src="js/ui/sidebar.js?v=1.0.1"></script>
+<script src="js/ui/dialogs.js?v=1.0.1"></script>
+<script src="js/ui/library-panel.js?v=1.0.1"></script>
+<script src="js/ui/search-panel.js?v=1.0.1"></script>
+<script src="js/ui/vocab-panel.js?v=1.0.1"></script>
+<script src="js/ui/info-panel.js?v=1.0.1"></script>
+<script src="js/ui/notes-panel.js?v=1.0.1"></script>
+<script src="js/ui/qa-panel.js?v=1.0.1"></script>
+<script src="js/ui/questions-panel.js?v=1.0.1"></script>
+<script src="js/ui/selection-popover.js?v=1.0.1"></script>
+<script src="js/ui/citation-popover.js?v=1.0.1"></script>
+<script src="js/ui/draggable-widget.js?v=1.0.1"></script>
+<script src="js/ui/ai-translation-widget.js?v=1.0.1"></script>
+<script src="js/ui/image-lightbox.js?v=1.0.1"></script>
+<script src="js/ui/accordion.js?v=1.0.1"></script>
+<script src="js/ui/splitters.js?v=1.0.1"></script>
+<script src="js/ui/toc-panel.js?v=1.0.1"></script>
+<script src="js/ui/translation-view.js?v=1.0.1"></script>
+<script src="js/ui/debug-view.js?v=1.0.1"></script>
+<script src="js/ui/toolbar.js?v=1.0.1"></script>
 <!-- app -->
-<script src="js/app.js?v=1.0.0"></script>
-<script src="js/boot.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.1"></script>
+<script src="js/boot.js?v=1.0.1"></script>
 </body>
 </html>

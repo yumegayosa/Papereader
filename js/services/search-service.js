@@ -369,9 +369,22 @@
       return configured;
     }
 
+    isLocalHost() {
+      if (location.protocol === 'file:') return true;
+      return /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/i.test(location.hostname);
+    }
+
+    usesDefaultDownloadProxy() {
+      const configured = String(PR.settings && PR.settings.downloadProxyUrl || '/api/proxy-download').trim();
+      return !/^https?:\/\//i.test(configured) && /^\/?api\/proxy-download\/?$/i.test(configured);
+    }
+
     // 外部 PDF 一律经同源后端代理，避免前端直连出版社的 CORS / Cloudflare 验证问题。
     // 代理负责浏览器 UA、302 跟随与 %PDF- 校验；前端再做一次文件头复核。
     async fetchPdf(url, meta) {
+      if (this.usesDefaultDownloadProxy() && !this.isLocalHost()) {
+        throw new SearchError('当前托管站点未配置 PDF 下载代理；请在「设置 → 网络与 API → PDF 下载代理」填写可用代理 URL', 'proxy');
+      }
       const base = this.downloadProxyBase();
       const endpoint = base.includes('{url}')
         ? base.replace(/\{url\}/g, encodeURIComponent(url))

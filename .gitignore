@@ -1,0 +1,10 @@
+# Qoder Sites local publication descriptors and snapshots
+*.qoder.site
+*.qoder.site.bak-*
+
+# Generated static output
+dist/
+
+# Python cache
+__pycache__/
+*.pyc

@@ -453,7 +453,7 @@
         '整篇单缓存 / 双视图共用', '并排与仅译文共用 __document__，无逐段翻译入口');
       push(Number(PR.settings.imageLightboxZ) >= 9000 && typeof this.ui.imageLightbox.open === 'function',
         '图片快照浮于所有栏', 'z=' + PR.settings.imageLightboxZ + '；可跨栏拖动');
-      push(typeof this.dictionary.lookup === 'function', '中英词典查询入口', '本地精简词库 + AI 轻量词条 · 不分析上下文');
+      push(typeof this.dictionary.lookup === 'function', '中英词典查询入口', 'ECDICT 学术词库 + 词形回退 + AI 轻量词条 · 不分析上下文');
 
       const compound = (doc.citationMarkers || []).find((m) => (m.targetRefIds || []).length >= 10);
       push(!!compound, '复合引用整体热区', compound ? compound.text + ' → ' + compound.targetRefIds.length + ' 个目标' : '未找到');
